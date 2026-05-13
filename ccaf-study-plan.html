@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>CCA-F · 10-Day Study Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg-alt: #ECE7DC;
+  --paper: #FBF9F4;
+  --ink: #1A1815;
+  --ink-2: #4A4640;
+  --ink-3: #7A746A;
+  --rule: #D9D2C2;
+  --rule-soft: #E5DFD1;
+  --accent: #B5471E;
+  --accent-soft: #E8C9B8;
+  --gold: #8C6914;
+  --olive: #5B6132;
+  --plum: #5C2B47;
+  --teal: #1E5963;
+  --done: #4A6B3A;
+  --shadow: 0 1px 0 rgba(26,24,21,.04), 0 8px 24px -12px rgba(26,24,21,.12);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11';
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(181, 71, 30, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(91, 97, 50, 0.03) 0%, transparent 50%);
+}
+.serif { font-family: 'Fraunces', Georgia, serif; font-feature-settings: 'ss01', 'ss02'; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* layout */
+.shell { max-width: 1180px; margin: 0 auto; padding: 32px 28px 80px; }
+@media (max-width: 720px) { .shell { padding: 20px 16px 60px; } }
+
+/* masthead */
+.masthead {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+.masthead-top .edition { color: var(--accent); }
+h1.title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(40px, 8vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+h1.title em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+.subtitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-style: italic;
+  color: var(--ink-2);
+  margin: 14px 0 0;
+  max-width: 640px;
+  line-height: 1.4;
+}
+.masthead-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.meta-item .meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: block;
+  margin-bottom: 4px;
+}
+.meta-item .meta-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* progress bar */
+.progress-section {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow);
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.progress-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.progress-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.progress-stat strong { color: var(--accent); font-weight: 600; }
+.progress-bar {
+  height: 6px;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.progress-domains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-soft);
+}
+.dom-stat {
+  text-align: left;
+}
+.dom-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.dom-stat-bar {
+  height: 4px;
+  background: var(--bg-alt);
+  position: relative;
+  margin-bottom: 6px;
+}
+.dom-stat-fill { height: 100%; transition: width 0.4s ease; }
+.dom-stat-d1 .dom-stat-fill { background: var(--accent); }
+.dom-stat-d2 .dom-stat-fill { background: var(--gold); }
+.dom-stat-d3 .dom-stat-fill { background: var(--olive); }
+.dom-stat-d4 .dom-stat-fill { background: var(--plum); }
+.dom-stat-d5 .dom-stat-fill { background: var(--teal); }
+.dom-stat-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--ink);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.panel { display: none; }
+.panel.active { display: block; animation: fade 0.3s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* section labels */
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 32px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* phase header */
+.phase {
+  margin-bottom: 36px;
+}
+.phase-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 22px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.phase-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--accent-soft);
+  font-weight: 400;
+}
+.phase-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.phase-sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-left: auto;
+}
+
+/* day cards */
+.day {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.day:first-of-type { border-top: 1px solid var(--rule); }
+.day.done { background: linear-gradient(to right, rgba(74,107,58,0.04), transparent 30%); }
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.day-header:hover { background: rgba(0,0,0,0.015); }
+.day-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 0;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: var(--bg);
+  transition: all 0.2s;
+}
+.day-checkbox:hover { border-color: var(--ink); }
+.day-checkbox.checked {
+  background: var(--done);
+  border-color: var(--done);
+}
+.day-checkbox.checked::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border-right: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
+  transform: rotate(45deg);
+}
+.day-number {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-3);
+  min-width: 56px;
+  letter-spacing: 0.04em;
+}
+.day-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  flex: 1;
+  line-height: 1.3;
+}
+.day-tags { display: flex; gap: 8px; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
+.day-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink-2);
+}
+.day-tag.time { color: var(--ink-3); }
+.day-tag.dom1 { border-color: var(--accent); color: var(--accent); }
+.day-tag.dom2 { border-color: var(--gold); color: var(--gold); }
+.day-tag.dom3 { border-color: var(--olive); color: var(--olive); }
+.day-tag.dom4 { border-color: var(--plum); color: var(--plum); }
+.day-tag.dom5 { border-color: var(--teal); color: var(--teal); }
+.day-tag.mock { border-color: var(--ink); color: var(--ink); background: var(--accent-soft); }
+.day-caret {
+  color: var(--ink-3);
+  font-size: 14px;
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.day.open .day-caret { transform: rotate(90deg); }
+
+.day-body {
+  display: none;
+  padding: 4px 24px 28px 24px;
+  border-top: 1px solid var(--rule-soft);
+}
+.day.open .day-body { display: block; }
+
+.day-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+@media (min-width: 900px) {
+  .day-content { grid-template-columns: 1.4fr 1fr; }
+}
+.module {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 18px 20px;
+}
+.module-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.module-label::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--accent);
+}
+.module-body {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.module-body p { margin: 0 0 12px; }
+.module-body p:last-child { margin-bottom: 0; }
+.module-body strong { font-weight: 600; color: var(--ink); }
+.module-body code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: var(--bg-alt);
+  padding: 1px 5px;
+  color: var(--accent);
+  border-radius: 2px;
+}
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li:hover { color: var(--ink); }
+.check-box {
+  width: 16px;
+  height: 16px;
+  border: 1.2px solid var(--ink-3);
+  background: var(--bg);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  transition: all 0.2s;
+}
+.check-box.checked { background: var(--ink-2); border-color: var(--ink-2); }
+.check-box.checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border-right: 1.5px solid var(--paper);
+  border-bottom: 1.5px solid var(--paper);
+  transform: rotate(45deg);
+}
+.checklist li.done { opacity: 0.55; text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.day-cta {
+  margin-top: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 12px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.day-cta:hover { background: var(--accent); }
+.day-cta .arrow { transition: transform 0.2s; }
+.day-cta:hover .arrow { transform: translateX(3px); }
+
+/* notes */
+.notes-block {
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+  background: var(--bg-alt);
+}
+.notes-header {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.notes-saved {
+  font-size: 10px;
+  color: var(--done);
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.notes-saved.show { opacity: 1; }
+.notes-textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 14px 16px;
+  border: none;
+  background: var(--bg-alt);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+.notes-textarea::placeholder {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* RESOURCES PANEL */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.resource-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 20px 22px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.2s;
+  display: block;
+  position: relative;
+}
+.resource-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.resource-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.resource-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.resource-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+.resource-url {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+/* DOMAIN PANEL */
+.domain-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 28px 32px;
+  margin-bottom: 16px;
+}
+.domain-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.domain-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.domain-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1;
+}
+.domain-weight {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.task-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.task-list li:last-child { border-bottom: none; }
+.task-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  min-width: 32px;
+}
+.task-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* MENTAL MODELS */
+.mm {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 24px 28px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.mm-num {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--accent-soft);
+  font-weight: 500;
+}
+.mm-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  padding-right: 60px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.mm-body {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 680px;
+}
+.mm-body em {
+  font-style: italic;
+  color: var(--ink);
+  font-weight: 500;
+}
+.mm-rule {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* TRAPS */
+.trap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+.trap {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 18px 22px;
+  position: relative;
+}
+.trap-bad {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  color: var(--ink);
+  padding-left: 22px;
+  position: relative;
+}
+.trap-bad::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+}
+.trap-good {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+.trap-good strong {
+  font-weight: 600;
+  color: var(--done);
+}
+
+/* FLASHCARDS */
+.flashcard-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.flashcard {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 48px 40px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.flashcard:hover { transform: translateY(-2px); }
+.flashcard-side {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  position: absolute;
+  top: 20px;
+  left: 28px;
+  font-weight: 500;
+}
+.flashcard-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-3);
+  position: absolute;
+  top: 20px;
+  right: 28px;
+}
+.flashcard-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.flashcard.flipped .flashcard-text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  font-weight: 400;
+  font-style: italic;
+  text-align: left;
+}
+.flashcard-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.flashcard-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 12px;
+}
+.fc-btn {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  padding: 10px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fc-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.fc-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.fc-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* footer */
+footer {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+footer button {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+  padding: 6px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+footer button:hover { color: var(--accent); border-color: var(--accent); }
+
+/* utility */
+.print-only { display: none; }
+@media print {
+  body { background: white; }
+  .tabs, .day-cta, footer, .flashcard-controls, .notes-block { display: none !important; }
+  .day-body { display: block !important; }
+  .day { page-break-inside: avoid; }
+  .panel { display: block !important; }
+  .progress-section { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span>The Architect's Companion</span>
+    <span class="edition">Edition 01 · Foundations</span>
+  </div>
+  <h1 class="title">Ten Days to <em>CCA-F</em></h1>
+  <p class="subtitle">A structured field manual for the Claude Certified Architect – Foundations examination. Built from the official guide, refined by candidates who passed.</p>
+  <div class="masthead-meta">
+    <div class="meta-item">
+      <span class="meta-label">Duration</span>
+      <span class="meta-value">10 days</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Time / day</span>
+      <span class="meta-value">2–3 hrs</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Exam length</span>
+      <span class="meta-value">60 questions</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Pass score</span>
+      <span class="meta-value">720 / 1000</span>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<section class="progress-section">
+  <div class="progress-head">
+    <span class="progress-title">Your progress</span>
+    <span class="progress-stat"><strong id="prog-pct">0%</strong> · <span id="prog-text">0 of 10 days complete</span></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="progress-domains" id="domain-stats"></div>
+</section>
+
+<!-- TABS -->
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="plan" role="tab">10-Day Plan</button>
+  <button class="tab" data-tab="domains" role="tab">Domains</button>
+  <button class="tab" data-tab="models" role="tab">Mental Models</button>
+  <button class="tab" data-tab="traps" role="tab">Distractor Traps</button>
+  <button class="tab" data-tab="flashcards" role="tab">Flashcards</button>
+  <button class="tab" data-tab="resources" role="tab">Resources</button>
+</nav>
+
+<!-- ============ PANEL: PLAN ============ -->
+<div class="panel active" id="panel-plan">
+  <div id="plan-container"></div>
+</div>
+
+<!-- ============ PANEL: DOMAINS ============ -->
+<div class="panel" id="panel-domains">
+  <div class="section-label">Five domains, six task statements each</div>
+  <div id="domains-container"></div>
+</div>
+
+<!-- ============ PANEL: MENTAL MODELS ============ -->
+<div class="panel" id="panel-models">
+  <div class="section-label">The five patterns the exam tests repeatedly</div>
+  <div id="models-container"></div>
+</div>
+
+<!-- ============ PANEL: TRAPS ============ -->
+<div class="panel" id="panel-traps">
+  <div class="section-label">Plausible-sounding wrong answers — recognize them on sight</div>
+  <div class="trap-grid" id="traps-container"></div>
+</div>
+
+<!-- ============ PANEL: FLASHCARDS ============ -->
+<div class="panel" id="panel-flashcards">
+  <div class="section-label">Spaced repetition — drill the essentials</div>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <span class="flashcard-side" id="fc-side">Question</span>
+      <span class="flashcard-num" id="fc-num">1 / 30</span>
+      <span class="flashcard-text" id="fc-text">Loading...</span>
+      <span class="flashcard-hint">Tap to reveal</span>
+    </div>
+    <div class="flashcard-controls">
+      <button class="fc-btn" onclick="prevCard()" id="fc-prev">← Previous</button>
+      <span class="fc-counter" id="fc-counter">1 / 30</span>
+      <button class="fc-btn" onclick="nextCard()" id="fc-next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PANEL: RESOURCES ============ -->
+<div class="panel" id="panel-resources">
+  <div class="section-label">Official documentation</div>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request" target="_blank" rel="noopener">
+      <div class="resource-tag">Official · Register</div>
+      <h3 class="resource-title">Exam Registration Portal</h3>
+      <p class="resource-desc">Request access to the official exam. Free for first 5,000 Anthropic Partner Network employees, $99 thereafter.</p>
+      <div class="resource-url">anthropic.skilljar.com</div>
+    </a>
+    <a class="resource-card" href="https://docs.anthropic.com" target="_blank" rel="noopener">
+      <div class="resource-tag">Official · Docs</div>
+      <h3 class="resource-title">Anthropic Documentation</h3>
+      <p class="resource-desc">The single source of truth for the Messages API, Agent SDK, MCP, and Claude Code.</p>
+      <div class="resource-url">docs.anthropic.com</div>
+    </a>
+    <a class="resource-card" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">
+      <div class="resource-tag">Official · MCP</div>
+      <h3 class="resource-title">Model Context Protocol</h3>
+      <p class="resource-desc">The MCP specification — tools, resources, prompts, and server architecture.</p>
+      <div class="resource-url">modelcontextprotocol.io</div>
+    </a>
+  </div>
+
+  <div class="section-label">Practice questions</div>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://claudecertifications.com/claude-certified-architect/practice-questions" target="_blank" rel="noopener">
+      <div class="resource-tag">25 Free Questions</div>
+      <h3 class="resource-title">Claude Certifications</h3>
+      <p class="resource-desc">25 scenario-based practice questions with detailed explanations. Filterable by domain.</p>
+      <div class="resource-url">claudecertifications.com</div>
+    </a>
+    <a class="resource-card" href="https://www.certsafari.com/anthropic/quiz/claude-certified-architect" target="_blank" rel="noopener">
+      <div class="resource-tag">613 Free Questions</div>
+      <h3 class="resource-title">CertSafari</h3>
+      <p class="resource-desc">The largest free question bank. Use this for Day 9's full mock exam — enough volume for a representative sample.</p>
+      <div class="resource-url">certsafari.com</div>
+    </a>
+    <a class="resource-card" href="https://github.com/paullarionov/claude-certified-architect" target="_blank" rel="noopener">
+      <div class="resource-tag">Community Guide</div>
+      <h3 class="resource-title">Paul Larionov · GitHub</h3>
+      <p class="resource-desc">The most comprehensive community study guide — 3000+ lines covering every task statement with code examples.</p>
+      <div class="resource-url">github.com/paullarionov</div>
+    </a>
+    <a class="resource-card" href="https://github.com/daronyondem/claude-architect-exam-guide" target="_blank" rel="noopener">
+      <div class="resource-tag">Community Guide</div>
+      <h3 class="resource-title">Daron Yöndem · GitHub</h3>
+      <p class="resource-desc">An alternative community-built study guide. Different angle, useful for cross-referencing.</p>
+      <div class="resource-url">github.com/daronyondem</div>
+    </a>
+    <a class="resource-card" href="https://dynamicbalaji.medium.com/claude-certified-architect-foundations-certification-preparation-guide-c70546b51f51" target="_blank" rel="noopener">
+      <div class="resource-tag">Pass Report</div>
+      <h3 class="resource-title">Balaji's Prep Guide</h3>
+      <p class="resource-desc">First-person account from a candidate who passed. Captures the five mental models that actually mattered on test day.</p>
+      <div class="resource-url">medium.com/@dynamicbalaji</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span>CCA-F Study Plan · Stored locally in your browser · No data leaves this device</span>
+  <span>
+    <button onclick="exportData()">Export progress</button>
+    <button onclick="resetAll()">Reset all</button>
+    <button onclick="window.print()">Print</button>
+  </span>
+</footer>
+
+</div>
+
+<script>
+// =========================================================
+// DATA
+// =========================================================
+
+const DAYS = [
+  {
+    phase: 1, num: 1, title: "Claude API fundamentals + the agentic loop",
+    time: "~2 hrs", domain: "dom1", domainLabel: "Domain 1 · 27%",
+    theory: "The Messages API request/response model. Message roles (user, assistant, tool_result). The four stop_reason values and which two drive the agentic loop. Why the model never executes tools itself — your code does.",
+    handson: "Trace through a weather-agent loop on paper. Identify where stop_reason is checked, where the tool runs, where the result gets appended. Write pseudocode for an agent that calls two tools in sequence.",
+    practice: "5 questions on the agentic loop and stop_reason. The official guide has none directly — synthesize from your understanding.",
+    cta: "Continue Day 1: Teach me Claude Messages API structure, the messages array roles, the system field, and how the full conversation history must be sent on every request. Then quiz me with 3 scenario questions.",
+    checks: [
+      "I can name all 4 stop_reason values and what each means",
+      "I can explain why parsing assistant text to detect completion is broken",
+      "I can write pseudocode for the agentic loop without looking it up",
+      "I understand why the model never executes tools — only requests them"
+    ]
+  },
+  {
+    phase: 1, num: 2, title: "Multi-agent orchestration — coordinator & subagents",
+    time: "~2 hrs", domain: "dom1", domainLabel: "Domain 1 · 27%",
+    theory: "Hub-and-spoke architecture. The Task tool and allowedTools requirement. Why subagents have isolated context and never inherit conversation history. Parallel spawning by emitting multiple Task calls in one response. fork_session for exploring divergent approaches from a shared baseline.",
+    handson: "Sketch a multi-agent research system: a coordinator plus four subagents (web search, doc analysis, synthesis, report). For each subagent, write down exactly what context must be passed in its prompt — nothing is inherited automatically.",
+    practice: "Re-read the official guide's Scenario 3 (Multi-Agent Research). Sample Q7 — diagnosing narrow task decomposition.",
+    cta: "Teach me Task Statements 1.2 and 1.3 for CCA-F: hub-and-spoke coordinator-subagent architecture, the Task tool, allowedTools, why subagents have isolated context, parallel spawning, and fork_session for divergent exploration.",
+    checks: [
+      "I can explain why subagents don't inherit coordinator context",
+      "I know the Task tool must be in allowedTools to spawn subagents",
+      "I can spawn parallel subagents by emitting multiple Task calls in one response",
+      "I understand fork_session and when to use it vs --resume"
+    ]
+  },
+  {
+    phase: 1, num: 3, title: "Enforcement, hooks, decomposition, sessions",
+    time: "~2 hrs", domain: "dom1", domainLabel: "Domain 1 · 27%",
+    theory: "Programmatic prerequisites vs prompt guidance — when LLM probability is unacceptable. PostToolUse hooks for data normalization. Tool call interception hooks for compliance. Prompt chaining (fixed) vs dynamic adaptive decomposition. Per-file passes + cross-file integration pass for large reviews. Session resumption vs restart with summary.",
+    handson: "Design a hook that blocks process_refund unless get_customer has run. Design another that blocks refunds over $500 and redirects to escalation. List 3 tasks that need prompt chaining and 3 that need dynamic decomposition.",
+    practice: "Customer Support scenario questions. Sample Q1 (programmatic prerequisite). Sample Q3 (escalation calibration).",
+    cta: "Teach me Task Statements 1.4 through 1.7 for CCA-F: programmatic enforcement vs prompt-based guidance, PostToolUse hooks, tool call interception, prompt chaining vs dynamic adaptive decomposition, multi-pass code reviews, and session management.",
+    checks: [
+      "I can explain why hooks beat prompts for financial compliance",
+      "I understand PostToolUse vs tool call interception hooks",
+      "I can choose between prompt chaining and dynamic decomposition",
+      "I know when to resume a session vs start fresh with a summary"
+    ]
+  },
+  {
+    phase: 1, num: 4, title: "Tool design & MCP integration",
+    time: "~3 hrs", domain: "dom2", domainLabel: "Domain 2 · 18%",
+    theory: "Tool descriptions are the primary routing mechanism. Structured errors with errorCategory and isRetryable. The four error types (transient/validation/business/permission). Tool distribution — 4-5 tools beat 18. tool_choice options. MCP server scoping — .mcp.json vs ~/.claude.json. MCP resources for content catalogs. Built-in tools (Grep/Glob/Read/Write/Edit/Bash).",
+    handson: "Take a tool with the description \"Retrieves customer info\" and rewrite it properly: input formats, example queries, edge cases, explicit boundaries vs similar tools. Then design structured error responses for a timeout, a validation failure, and a policy violation.",
+    practice: "10 questions on Domain 2. Official guide Sample Q2 (improving tool descriptions). Aim for 8/10 before moving on.",
+    cta: "Teach me Domain 2 for CCA-F (Tool Design & MCP Integration, 18% of exam). Cover all 5 task statements: tool descriptions as the primary routing mechanism, structured error responses, tool distribution and tool_choice options, MCP server configuration, and built-in tools.",
+    checks: [
+      "I can write a tool description that won't be confused with a similar tool",
+      "I can list the 4 error categories and which are retryable",
+      "I know the 3 tool_choice options and when to use each",
+      "I understand .mcp.json (project) vs ~/.claude.json (user) scope",
+      "I can pick the right built-in tool (Grep vs Glob vs Read+Write vs Edit) for a task"
+    ]
+  },
+  {
+    phase: 2, num: 5, title: "Claude Code — CLAUDE.md hierarchy & rules",
+    time: "~2 hrs", domain: "dom3", domainLabel: "Domain 3 · 20%",
+    theory: "The three-level CLAUDE.md hierarchy (user/project/directory). Why team instructions must live in project, not user-level config. The @import syntax for modular config. .claude/rules/ with YAML paths frontmatter for conditional rule loading. The /memory command for diagnosing loaded config.",
+    handson: "Design a .claude/rules/ folder for a codebase with React components, API handlers, and database models. Decide what goes in project CLAUDE.md vs path-scoped rules. Why are .claude/rules/ glob patterns better than directory CLAUDE.md files for test files scattered across the codebase?",
+    practice: "Official guide Sample Q4 (where slash commands live) and Q6 (path-specific rules for scattered test files).",
+    cta: "Teach me Task Statements 3.1, 3.2, and 3.3 for CCA-F: CLAUDE.md hierarchy, @import syntax, .claude/rules/ with YAML paths globs, custom slash commands, and skills with context:fork, allowed-tools, argument-hint frontmatter.",
+    checks: [
+      "I can name all three CLAUDE.md levels and what each scope means",
+      "I know the common trap: team instructions in user-level config",
+      "I can use .claude/rules/ globs for scattered file types like tests",
+      "I understand the difference between skills (on-demand) and CLAUDE.md (always-loaded)"
+    ]
+  },
+  {
+    phase: 2, num: 6, title: "Plan mode, iterative refinement, CI/CD",
+    time: "~2 hrs", domain: "dom3", domainLabel: "Domain 3 · 20%",
+    theory: "When to use plan mode (large changes, multiple valid approaches, architectural decisions) vs direct execution (single-file fixes). The Explore subagent for verbose discovery. Iterative refinement: concrete I/O examples, test-driven iteration, the interview pattern. The -p flag for non-interactive CI. --output-format json + --json-schema. Why an independent review session beats self-review.",
+    handson: "List 3 tasks that clearly need plan mode and 3 that don't — for each, explain why. Write a CI/CD command for a PR security review using -p and JSON schema output.",
+    practice: "Sample Q5 (microservices restructure → plan mode). Sample Q10 (CI hang → -p flag). Sample Q11 (batch vs real-time for pre-merge). Sample Q12 (multi-pass review for 14 files).",
+    cta: "Teach me Task Statements 3.4, 3.5, and 3.6 for CCA-F: plan mode vs direct execution, the Explore subagent, iterative refinement patterns, and CI/CD integration with -p flag, --output-format json, --json-schema, session context isolation for independent reviews.",
+    checks: [
+      "I can identify a task as plan-mode-worthy from its description",
+      "I know the -p flag is the answer to 'CI pipeline hangs' questions",
+      "I understand why the same session that wrote code shouldn't review it",
+      "I can choose between providing all issues at once vs sequential fixes"
+    ]
+  },
+  {
+    phase: 2, num: 7, title: "Prompt engineering & structured output",
+    time: "~3 hrs", domain: "dom4", domainLabel: "Domain 4 · 20%",
+    theory: "Explicit criteria beat vague instructions. Few-shot for ambiguous scenarios, format consistency, and varied document structures. tool_use with JSON schemas eliminates syntax errors but not semantic. Nullable fields prevent fabrication. tool_choice — auto vs any vs forced. Validation-retry loops with error feedback. Message Batches API — 50% savings, up to 24-hour window, no SLA, no multi-turn tool calling. Independent review instances beat self-review.",
+    handson: "Design a JSON extraction schema with required, optional/nullable, enum with \"other\" + detail, and \"unclear\" for ambiguous cases. Calculate the batch submission window needed for a 30-hour SLA with 24-hour batch processing.",
+    practice: "10 questions on Domain 4. Focus on structured data extraction (Scenario 6) and CI feedback (Scenario 5).",
+    cta: "Teach me Domain 4 for CCA-F (Prompt Engineering & Structured Output, 20% of exam). Cover all 6 task statements with examples.",
+    checks: [
+      "I can write explicit criteria instead of vague instructions",
+      "I know when retries help (format errors) and when they don't (missing info)",
+      "I can choose between auto, any, and forced tool_choice",
+      "I know the batch vs real-time decision is about latency, not cost",
+      "I understand why independent review instances catch more issues"
+    ]
+  },
+  {
+    phase: 3, num: 8, title: "Context management & reliability",
+    time: "~2 hrs", domain: "dom5", domainLabel: "Domain 5 · 15%",
+    theory: "Lost-in-the-middle effect. Progressive summarization risks. Case facts blocks for persistent transactional state. Trimming verbose tool outputs. Escalation triggers and anti-patterns. Structured handoff summaries. Error propagation with partial results. Scratchpad files for long sessions. Stratified confidence sampling. Claim-source mappings and conflict annotation.",
+    handson: "Design a case facts block for the customer support scenario. List 5 valid escalation triggers and 3 anti-patterns. Design conflict annotation output for two credible sources giving different statistics.",
+    practice: "10 questions on Domain 5. Focus on multi-source synthesis and escalation calibration.",
+    cta: "Teach me Domain 5 for CCA-F (Context Management & Reliability, 15% of exam). Cover all 6 task statements.",
+    checks: [
+      "I can name the lost-in-the-middle effect and how to mitigate it",
+      "I know self-reported confidence is an anti-pattern for routing",
+      "I understand the difference between empty results and access failures",
+      "I can preserve source attribution through synthesis steps"
+    ]
+  },
+  {
+    phase: 3, num: 9, title: "Mock exam — 60 questions, 120 minutes, timed",
+    time: "~3 hrs", domain: "mock", domainLabel: "All domains",
+    theory: "No new theory today. This day measures your readiness. Take a full timed mock from CertSafari or claudecertifications.com under realistic exam conditions: no notes, single browser tab, 120-minute timer running.",
+    handson: "Score yourself by domain. Identify your two weakest domains. If you scored above 75%, you're tracking toward a pass — focus on weak spots tomorrow. If below 65%, treat tomorrow as another study day rather than light review.",
+    practice: "The mock itself IS the practice. Don't peek at answers until you're done. Note every question where you guessed.",
+    cta: "Day 9 mock exam time. Generate 20 mixed scenario-based CCA-F questions across all 5 domains. Number each, give me 4 options A-D, and after I submit all 20 answers, score me by domain and identify my weakest area.",
+    checks: [
+      "I completed 60 questions in 120 minutes without notes",
+      "I scored myself honestly by domain",
+      "I identified my two weakest domains",
+      "I noted every guessed question for tomorrow's review"
+    ]
+  },
+  {
+    phase: 3, num: 10, title: "Gap fill, final review, rest",
+    time: "~2 hrs", domain: "mock", domainLabel: "Targeted",
+    theory: "Re-study only your two weakest domains from Day 9. Use the official guide's task statements for those domains as your checklist — verify you can explain each one.",
+    handson: "Re-do the practice questions for your weak domains until you score above 85%. Then skim the official guide's Appendix \"Technologies and Concepts\" — make sure you can define every term in the list.",
+    practice: "5–10 targeted questions in your weak domains only. Light skim of the Mental Models tab in this app.",
+    cta: "Day 10 gap fill. Ask me which 2 domains I scored weakest in the mock, then drill me with 5 targeted scenario questions in each. After each question, explain why the right answer is right, why each distractor is wrong, and which mental model it tests.",
+    checks: [
+      "I closed the gap on my two weakest domains",
+      "I can define every term in the official guide's appendix",
+      "I reviewed the 5 mental models one last time",
+      "I'm going to bed early — no cramming"
+    ]
+  }
+];
+
+const DOMAINS = [
+  { num: "1", title: "Agentic Architecture & Orchestration", weight: "27%", color: "dom1", tasks: [
+    "1.1 — Design and implement agentic loops for autonomous task execution",
+    "1.2 — Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "1.3 — Configure subagent invocation, context passing, and spawning",
+    "1.4 — Implement multi-step workflows with enforcement and handoff patterns",
+    "1.5 — Apply Agent SDK hooks for tool call interception and data normalization",
+    "1.6 — Design task decomposition strategies for complex workflows",
+    "1.7 — Manage session state, resumption, and forking"
+  ]},
+  { num: "2", title: "Tool Design & MCP Integration", weight: "18%", color: "dom2", tasks: [
+    "2.1 — Design effective tool interfaces with clear descriptions and boundaries",
+    "2.2 — Implement structured error responses for MCP tools",
+    "2.3 — Distribute tools appropriately across agents and configure tool choice",
+    "2.4 — Integrate MCP servers into Claude Code and agent workflows",
+    "2.5 — Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob)"
+  ]},
+  { num: "3", title: "Claude Code Configuration & Workflows", weight: "20%", color: "dom3", tasks: [
+    "3.1 — Configure CLAUDE.md files with appropriate hierarchy and scoping",
+    "3.2 — Create and configure custom slash commands and skills",
+    "3.3 — Apply path-specific rules for conditional convention loading",
+    "3.4 — Determine when to use plan mode vs direct execution",
+    "3.5 — Apply iterative refinement techniques for progressive improvement",
+    "3.6 — Integrate Claude Code into CI/CD pipelines"
+  ]},
+  { num: "4", title: "Prompt Engineering & Structured Output", weight: "20%", color: "dom4", tasks: [
+    "4.1 — Design prompts with explicit criteria to reduce false positives",
+    "4.2 — Apply few-shot prompting to improve output consistency and quality",
+    "4.3 — Enforce structured output using tool use and JSON schemas",
+    "4.4 — Implement validation, retry, and feedback loops for extraction quality",
+    "4.5 — Design efficient batch processing strategies",
+    "4.6 — Design multi-instance and multi-pass review architectures"
+  ]},
+  { num: "5", title: "Context Management & Reliability", weight: "15%", color: "dom5", tasks: [
+    "5.1 — Manage conversation context to preserve critical information",
+    "5.2 — Design effective escalation and ambiguity resolution patterns",
+    "5.3 — Implement error propagation strategies across multi-agent systems",
+    "5.4 — Manage context effectively in large codebase exploration",
+    "5.5 — Design human review workflows and confidence calibration",
+    "5.6 — Preserve information provenance and handle uncertainty in synthesis"
+  ]}
+];
+
+const MENTAL_MODELS = [
+  {
+    num: "01",
+    title: "Programmatic enforcement vs prompt-based guidance",
+    body: "The single most tested concept on the exam. When something <em>must</em> happen — identity verification before a refund, blocking a tool call above a threshold — you use programmatic enforcement: hooks, prerequisite gates, tool-call interceptors. Prompts are probabilistic. For compliance-critical workflows, a non-zero failure rate is unacceptable.",
+    rule: "RULE — When failure has financial, legal, or safety consequences, use code-level controls, not prompts."
+  },
+  {
+    num: "02",
+    title: "Tool descriptions are the primary routing mechanism",
+    body: "Not the system prompt. Not the function name. The <em>description</em>. When two tools have minimal, overlapping descriptions, the model guesses. The fix is writing descriptions that include input formats, example queries, edge cases, and explicit boundaries between similar tools.",
+    rule: "RULE — When the agent is calling the wrong tool, fix the description before adding few-shots or routing layers."
+  },
+  {
+    num: "03",
+    title: "Subagents never inherit context automatically",
+    body: "In multi-agent systems, every piece of information a subagent needs must be <em>explicitly passed</em> in its prompt. There is no shared memory, no automatic history propagation. If your synthesis agent needs the web search agent's findings, you pass them directly in the prompt.",
+    rule: "RULE — If a subagent is missing information, you forgot to put it in the prompt. Period."
+  },
+  {
+    num: "04",
+    title: "Lost-in-the-middle is a real design constraint",
+    body: "For long-context inputs, models reliably process content at the beginning and end, but findings in the middle get missed. Place key summaries at the top of aggregated inputs, use explicit section headers, and trim verbose tool outputs before they accumulate in context.",
+    rule: "RULE — Larger context windows don't fix attention quality. Split into focused passes."
+  },
+  {
+    num: "05",
+    title: "Batch API vs real-time is a latency decision",
+    body: "The Message Batches API saves 50% on costs, but the binding constraint is the up-to-24-hour processing window with no guaranteed SLA. Blocking workflows must use the real-time API. Overnight reports and weekly audits are perfect batch candidates. Cost savings never override SLA requirements.",
+    rule: "RULE — If a human is waiting for the result, you need real-time. Period."
+  }
+];
+
+const TRAPS = [
+  {
+    bad: "Add few-shot examples to enforce tool ordering",
+    good: "Ordering is compliance — use programmatic prerequisites (hooks, gates), not demonstrations. Few-shot is probabilistic."
+  },
+  {
+    bad: "Use the agent's self-reported confidence for escalation routing",
+    good: "LLM confidence is poorly calibrated. The model is confidently wrong on the hard cases. Use explicit escalation criteria with few-shot examples instead."
+  },
+  {
+    bad: "Route all workflows to batch API for cost savings",
+    good: "Batch has no SLA. Blocking workflows (pre-merge checks, live customer chat) require real-time API. Batch is for overnight and audit-style jobs."
+  },
+  {
+    bad: "Upgrade to a larger context window to fix attention dilution",
+    good: "Context size and attention quality are different problems. Split large reviews into per-file passes + a cross-file integration pass."
+  },
+  {
+    bad: "Return empty results on subagent failure to keep the workflow going",
+    good: "Silent suppression prevents recovery. Return structured error context (failure type, attempted query, partial results, alternatives)."
+  },
+  {
+    bad: "Give all agents access to all tools so they're flexible",
+    good: "18 tools degrades tool selection vs 4-5. Scope tools to each agent's role. Provide scoped cross-role tools (like verify_fact) only for high-frequency needs."
+  },
+  {
+    bad: "Mandate via prompt: \"customer verification is required before refund\"",
+    good: "Prompt instructions have a non-zero failure rate. For financial operations, implement a programmatic prerequisite that blocks process_refund until get_customer returns a verified ID."
+  },
+  {
+    bad: "Consolidate two confused tools into a single lookup_entity tool",
+    good: "That's a valid architecture, but expensive for a first step. First fix: expand both tool descriptions to clearly differentiate purpose, inputs, and boundaries."
+  },
+  {
+    bad: "Place team instructions in ~/.claude/CLAUDE.md so they apply to your work",
+    good: "User-level config isn't shared via version control. New teammates won't get those instructions. Use .claude/CLAUDE.md at the project root."
+  },
+  {
+    bad: "Run claude \"...\" in CI and add a retry loop when the job hangs",
+    good: "Add the -p (or --print) flag. Without it, Claude Code waits for interactive input. This is the documented non-interactive mode for pipelines."
+  },
+  {
+    bad: "Have the synthesis agent call the coordinator each time it needs a quick fact-check",
+    good: "Give the synthesis agent a scoped verify_fact tool for simple lookups (85% of cases). Keep coordinator-routed delegation for complex investigation."
+  },
+  {
+    bad: "Run three independent review passes on a 14-file PR and only flag consensus issues",
+    good: "Splitting into per-file passes + integration pass addresses the root cause (attention dilution). Consensus voting suppresses real bugs caught intermittently."
+  }
+];
+
+const FLASHCARDS = [
+  { q: "What are the two stop_reason values that drive an agentic loop?", a: "\"tool_use\" — Claude wants to call a function, continue the loop and append the result. \"end_turn\" — Claude is done, exit the loop and return the answer to the user." },
+  { q: "Why is parsing 'TASK_COMPLETE' from Claude's text a broken termination condition?", a: "It's probabilistic — Claude might forget to say it, paraphrase it, say it mid-tool-use, or echo it from tool data. stop_reason is set by infrastructure and is always reliable." },
+  { q: "Why don't subagents inherit context from the coordinator?", a: "By design — subagents operate with isolated context for observability and control. Every piece of information a subagent needs must be explicitly passed in its prompt." },
+  { q: "What's required in allowedTools for a coordinator to spawn subagents?", a: "The \"Task\" tool must be in the coordinator's allowedTools list. Without it, the coordinator cannot invoke subagents." },
+  { q: "How do you spawn parallel subagents?", a: "Emit multiple Task tool calls in a single coordinator response. They run concurrently. Don't spread Task calls across separate turns." },
+  { q: "When should you use a hook vs prompt instructions?", a: "Hooks for deterministic guarantees — financial operations, compliance, policy enforcement. Prompts for probabilistic behavior — preferences, formatting, recommendations. Rule: if failure has financial/legal/safety consequences, use a hook." },
+  { q: "What does a PostToolUse hook do?", a: "Intercepts the tool result before the model sees it. Used for normalizing heterogeneous data formats (Unix timestamps, ISO 8601, status codes) so the model gets consistent inputs." },
+  { q: "What's the primary mechanism the LLM uses to select between tools?", a: "The tool description. Not the function name, not the system prompt. Minimal or overlapping descriptions cause misrouting." },
+  { q: "What are the four MCP error categories?", a: "Transient (timeout, service down — retryable), Validation (bad input — not retryable as-is), Business (policy violation — not retryable), Permission (access denied — escalate)." },
+  { q: "What's the difference between an access failure and a valid empty result?", a: "Access failure = the tool couldn't query (timeout, error) — the coordinator should retry. Empty result = the query succeeded but found nothing — the coordinator should proceed. Conflating them blocks recovery." },
+  { q: "What are the three tool_choice options?", a: "\"auto\" — model may answer in text or call a tool. \"any\" — model must call some tool. {\"type\":\"tool\",\"name\":\"X\"} — model must call the specific named tool." },
+  { q: "When do you use tool_choice: \"any\"?", a: "When you have multiple extraction schemas and the document type is unknown, but you need guaranteed structured output (no plain text response)." },
+  { q: "Where is .mcp.json stored and what's its scope?", a: "Project root — version-controlled — shared with all team members. Use environment variable expansion (${GITHUB_TOKEN}) for secrets so tokens aren't committed." },
+  { q: "Where is ~/.claude.json stored and what's its scope?", a: "User home directory — not shared via VCS — for personal or experimental MCP servers. Common trap: placing team configs here." },
+  { q: "What's the CLAUDE.md hierarchy?", a: "User level (~/.claude/CLAUDE.md, personal, not shared) → Project level (.claude/CLAUDE.md, version-controlled, team-wide) → Directory level (CLAUDE.md in subdirectories, scoped to that path)." },
+  { q: "When should team coding standards go in user-level CLAUDE.md?", a: "Never. User-level config isn't shared. The classic exam trap is a new team member missing instructions because they're in ~/.claude/CLAUDE.md instead of .claude/CLAUDE.md." },
+  { q: "What does context: fork do in a skill's frontmatter?", a: "Runs the skill in an isolated sub-agent. Verbose output (codebase analysis, brainstorms) doesn't pollute the main conversation. Critical for protecting context budget." },
+  { q: "When do you use plan mode vs direct execution?", a: "Plan mode: large changes, multiple valid approaches, architectural decisions, library migrations (45+ files). Direct execution: single-file bug fix with a clear stack trace, simple validations." },
+  { q: "What CLI flag runs Claude Code non-interactively in CI?", a: "-p (or --print). Without it, the pipeline hangs waiting for interactive input. The non-existent --batch flag and CLAUDE_HEADLESS env var are common distractors." },
+  { q: "How do you get structured JSON output from Claude Code in CI?", a: "Combine --output-format json with --json-schema for machine-parseable findings that can be posted as inline PR comments." },
+  { q: "Why doesn't a model reliably review its own generated code in the same session?", a: "It retains reasoning context from generation and is less likely to question its own decisions. Use a second independent Claude instance without prior context for review." },
+  { q: "When should you split a code review into multiple passes?", a: "When reviewing many files (10+). Attention dilution causes inconsistent depth and contradictory findings. Per-file local pass + cross-file integration pass." },
+  { q: "What's the most reliable way to enforce schema-compliant JSON output?", a: "tool_use with JSON schemas. Eliminates syntax errors (missing braces, bad types). Does not prevent semantic errors (wrong values, miscalculated totals)." },
+  { q: "Why design schema fields as nullable when info might be absent?", a: "Required fields push the model to fabricate values. Nullable lets it return null honestly. Same principle for enum \"unclear\" and \"other\"+detail patterns." },
+  { q: "When do retries help and when don't they?", a: "Help: format mismatches, structural errors, arithmetic inconsistencies (the model can re-check). Don't help: information is simply absent from the source document." },
+  { q: "What are the Message Batches API tradeoffs?", a: "50% cost savings. Up to 24-hour processing window. No latency SLA. No multi-turn tool calling within a request. Use custom_id to correlate request/response pairs." },
+  { q: "When is the Message Batches API inappropriate?", a: "Blocking workflows: pre-merge checks (developer waiting), live chat, anything time-critical. Batch is for overnight reports, weekly audits, bulk processing." },
+  { q: "What's the 'lost in the middle' effect?", a: "Models reliably process content at the start and end of long inputs but may omit findings in the middle. Mitigation: key summaries at the top, explicit section headers, trim verbose tool outputs." },
+  { q: "Why are self-reported confidence scores bad for escalation routing?", a: "LLM confidence is poorly calibrated — confidently wrong on hard cases. Use explicit escalation criteria with few-shot examples demonstrating when to escalate vs resolve." },
+  { q: "What goes in a structured handoff summary when escalating to a human?", a: "Customer ID, root cause, refund amount or relevant details, actions already taken, and recommended action. The human won't see the conversation transcript — make it self-contained." }
+];
+
+// =========================================================
+// STATE / STORAGE
+// =========================================================
+const STORAGE_KEY = "ccaf-state-v1";
+let state = {
+  days: {},   // {1: {done: bool, checks: [bool,...], notes: ""}, ...}
+  flashcardIndex: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch(e) { console.warn("Could not load state", e); }
+  // ensure shape
+  DAYS.forEach(d => {
+    if (!state.days[d.num]) {
+      state.days[d.num] = { done: false, checks: new Array(d.checks.length).fill(false), notes: "" };
+    }
+    if (!state.days[d.num].checks) state.days[d.num].checks = new Array(d.checks.length).fill(false);
+    if (typeof state.days[d.num].notes !== "string") state.days[d.num].notes = "";
+  });
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { console.warn("Could not save state", e); }
+}
+
+// =========================================================
+// RENDERERS
+// =========================================================
+
+function renderPlan() {
+  const container = document.getElementById("plan-container");
+  const phases = [
+    { num: 1, title: "Foundations", sub: "Days 1–4 · Highest-weight domain & core API" },
+    { num: 2, title: "Building blocks", sub: "Days 5–7 · Claude Code, prompts, structured output" },
+    { num: 3, title: "Reliability + readiness", sub: "Days 8–10 · Context, mock exam, gap fill" }
+  ];
+  let html = "";
+  phases.forEach(phase => {
+    const phaseDays = DAYS.filter(d => d.phase === phase.num);
+    html += `<div class="phase">
+      <div class="phase-header">
+        <span class="phase-num">Phase ${phase.num}</span>
+        <span class="phase-title">${phase.title}</span>
+        <span class="phase-sub">${phase.sub}</span>
+      </div>
+      ${phaseDays.map(renderDay).join("")}
+    </div>`;
+  });
+  container.innerHTML = html;
+  bindPlanEvents();
+}
+
+function renderDay(d) {
+  const s = state.days[d.num];
+  const doneClass = s.done ? "done" : "";
+  return `<div class="day ${doneClass}" data-day="${d.num}">
+    <div class="day-header" data-toggle="${d.num}">
+      <div class="day-checkbox ${s.done?'checked':''}" data-day-toggle="${d.num}"></div>
+      <div class="day-number">Day ${String(d.num).padStart(2,'0')}</div>
+      <div class="day-title">${d.title}</div>
+      <div class="day-tags">
+        <span class="day-tag time">${d.time}</span>
+        <span class="day-tag ${d.domain}">${d.domainLabel}</span>
+      </div>
+      <div class="day-caret">›</div>
+    </div>
+    <div class="day-body">
+      <div class="day-content">
+        <div>
+          <div class="module">
+            <div class="module-label">Theory</div>
+            <div class="module-body"><p>${d.theory}</p></div>
+          </div>
+          <div style="height: 14px"></div>
+          <div class="module">
+            <div class="module-label">Hands-on</div>
+            <div class="module-body"><p>${d.handson}</p></div>
+          </div>
+          <div style="height: 14px"></div>
+          <div class="module">
+            <div class="module-label">Practice</div>
+            <div class="module-body"><p>${d.practice}</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="module">
+            <div class="module-label">Today's checklist</div>
+            <ul class="checklist" data-day="${d.num}">
+              ${d.checks.map((c, i) => `<li data-check="${i}">
+                <div class="check-box ${s.checks[i]?'checked':''}"></div>
+                <span>${c}</span>
+              </li>`).join("")}
+            </ul>
+          </div>
+          <div class="notes-block">
+            <div class="notes-header">
+              <span>Notes for today</span>
+              <span class="notes-saved" data-saved="${d.num}">saved</span>
+            </div>
+            <textarea class="notes-textarea" data-notes="${d.num}" placeholder="Jot down what you learned, what tripped you up, questions to ask Claude tomorrow…">${escapeHtml(s.notes||"")}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderDomains() {
+  const container = document.getElementById("domains-container");
+  container.innerHTML = DOMAINS.map(dom => `
+    <div class="domain-card">
+      <div class="domain-head">
+        <span class="domain-num">Domain ${dom.num}</span>
+        <h3 class="domain-title">${dom.title}</h3>
+        <span class="domain-weight">${dom.weight} of exam</span>
+      </div>
+      <ul class="task-list">
+        ${dom.tasks.map(t => {
+          const parts = t.split(" — ");
+          return `<li><span class="task-num">${parts[0]}</span><span class="task-text">${parts[1]}</span></li>`;
+        }).join("")}
+      </ul>
+    </div>
+  `).join("");
+}
+
+function renderModels() {
+  const container = document.getElementById("models-container");
+  container.innerHTML = MENTAL_MODELS.map(mm => `
+    <div class="mm">
+      <div class="mm-num">${mm.num}</div>
+      <h3 class="mm-title">${mm.title}</h3>
+      <p class="mm-body">${mm.body}</p>
+      <div class="mm-rule">${mm.rule}</div>
+    </div>
+  `).join("");
+}
+
+function renderTraps() {
+  const container = document.getElementById("traps-container");
+  container.innerHTML = TRAPS.map(t => `
+    <div class="trap">
+      <p class="trap-bad">${t.bad}</p>
+      <p class="trap-good"><strong>Why it's wrong:</strong> ${t.good}</p>
+    </div>
+  `).join("");
+}
+
+function renderFlashcard() {
+  const idx = state.flashcardIndex;
+  const card = FLASHCARDS[idx];
+  document.getElementById("fc-text").textContent = card.q;
+  document.getElementById("fc-side").textContent = "Question";
+  document.getElementById("fc-num").textContent = `${idx+1} / ${FLASHCARDS.length}`;
+  document.getElementById("fc-counter").textContent = `${idx+1} / ${FLASHCARDS.length}`;
+  document.getElementById("flashcard").classList.remove("flipped");
+  document.getElementById("fc-prev").disabled = idx === 0;
+  document.getElementById("fc-next").disabled = idx === FLASHCARDS.length - 1;
+}
+
+function flipCard() {
+  const card = document.getElementById("flashcard");
+  const flipped = card.classList.toggle("flipped");
+  const idx = state.flashcardIndex;
+  const data = FLASHCARDS[idx];
+  document.getElementById("fc-text").textContent = flipped ? data.a : data.q;
+  document.getElementById("fc-side").textContent = flipped ? "Answer" : "Question";
+}
+function nextCard() {
+  if (state.flashcardIndex < FLASHCARDS.length - 1) {
+    state.flashcardIndex++;
+    saveState();
+    renderFlashcard();
+  }
+}
+function prevCard() {
+  if (state.flashcardIndex > 0) {
+    state.flashcardIndex--;
+    saveState();
+    renderFlashcard();
+  }
+}
+
+// =========================================================
+// PROGRESS
+// =========================================================
+function updateProgress() {
+  const done = Object.values(state.days).filter(d => d.done).length;
+  const pct = Math.round((done / DAYS.length) * 100);
+  document.getElementById("prog-pct").textContent = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} of ${DAYS.length} days complete`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+
+  // domain stats
+  const domainGroups = {
+    dom1: { label: "Domain 1 · Agentic", total: 0, done: 0 },
+    dom2: { label: "Domain 2 · Tools/MCP", total: 0, done: 0 },
+    dom3: { label: "Domain 3 · Claude Code", total: 0, done: 0 },
+    dom4: { label: "Domain 4 · Prompts", total: 0, done: 0 },
+    dom5: { label: "Domain 5 · Context", total: 0, done: 0 },
+    mock: { label: "Mock + Review", total: 0, done: 0 }
+  };
+  DAYS.forEach(d => {
+    if (domainGroups[d.domain]) {
+      domainGroups[d.domain].total++;
+      if (state.days[d.num].done) domainGroups[d.domain].done++;
+    }
+  });
+  document.getElementById("domain-stats").innerHTML = Object.entries(domainGroups).map(([key, g]) => `
+    <div class="dom-stat dom-stat-${key === 'mock' ? 'd1' : 'd' + key.slice(3)}">
+      <div class="dom-stat-label">${g.label}</div>
+      <div class="dom-stat-bar"><div class="dom-stat-fill" style="width: ${(g.done/g.total)*100}%"></div></div>
+      <div class="dom-stat-pct">${g.done} / ${g.total}</div>
+    </div>
+  `).join("");
+}
+
+// =========================================================
+// EVENTS
+// =========================================================
+function bindPlanEvents() {
+  // toggle day open/close
+  document.querySelectorAll("[data-toggle]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      // ignore if checkbox was clicked
+      if (e.target.closest("[data-day-toggle]")) return;
+      const dayNum = parseInt(el.dataset.toggle);
+      const day = document.querySelector(`.day[data-day="${dayNum}"]`);
+      day.classList.toggle("open");
+    });
+  });
+
+  // toggle day done
+  document.querySelectorAll("[data-day-toggle]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dayNum = parseInt(el.dataset.dayToggle);
+      state.days[dayNum].done = !state.days[dayNum].done;
+      saveState();
+      el.classList.toggle("checked", state.days[dayNum].done);
+      document.querySelector(`.day[data-day="${dayNum}"]`).classList.toggle("done", state.days[dayNum].done);
+      updateProgress();
+    });
+  });
+
+  // checklist
+  document.querySelectorAll(".checklist").forEach(list => {
+    const dayNum = parseInt(list.dataset.day);
+    list.querySelectorAll("li").forEach(li => {
+      li.addEventListener("click", (e) => {
+        const idx = parseInt(li.dataset.check);
+        const newVal = !state.days[dayNum].checks[idx];
+        state.days[dayNum].checks[idx] = newVal;
+        li.querySelector(".check-box").classList.toggle("checked", newVal);
+        li.classList.toggle("done", newVal);
+        saveState();
+      });
+    });
+  });
+
+  // notes
+  document.querySelectorAll("[data-notes]").forEach(ta => {
+    const dayNum = parseInt(ta.dataset.notes);
+    let timeout;
+    ta.addEventListener("input", () => {
+      state.days[dayNum].notes = ta.value;
+      const savedLabel = document.querySelector(`[data-saved="${dayNum}"]`);
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        saveState();
+        savedLabel.classList.add("show");
+        setTimeout(() => savedLabel.classList.remove("show"), 1200);
+      }, 300);
+    });
+  });
+}
+
+function bindTabs() {
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+      if (target === "flashcards") renderFlashcard();
+    });
+  });
+}
+
+// =========================================================
+// UTILITIES
+// =========================================================
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ccaf-progress-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function resetAll() {
+  if (!confirm("Reset all progress, notes, and checklists?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// =========================================================
+// INIT
+// =========================================================
+loadState();
+renderPlan();
+renderDomains();
+renderModels();
+renderTraps();
+bindTabs();
+updateProgress();
+
+// keyboard shortcuts for flashcards
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("panel-flashcards").classList.contains("active")) return;
+  if (e.key === "ArrowRight") nextCard();
+  if (e.key === "ArrowLeft") prevCard();
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); flipCard(); }
+});
+</script>
+</body>
+</html>
